@@ -6,6 +6,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F41NJTYWW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F41NJTYWW');</script>
 <title>GSoC &mdash; Yicheng Yang</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Notes from Google Summer of Code 2026 with NumFOCUS / PyMC: streaming variational inference for datasets that don't fit in memory.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
@@ -18,8 +19,6 @@
   <a href="/" class="nav-name">Yicheng Yang</a>
   <div class="nav-links">
     <a href="/research">Research</a>
-    <a href="/ai-supply-chain">AI Chain</a>
-    <a href="/strategies">Strategies</a>
     <a href="/projects">Projects</a>
     <a href="/gsoc" class="active">GSoC</a>
     <a href="/about">About</a>
@@ -47,7 +46,7 @@
   <strong>Problem.</strong> PyMC's ADVI and Pathfinder assume the full dataset fits in memory. Financial tick data, sensor streams, and large panel datasets routinely exceed RAM and break this assumption.<br><br>
   <strong>Approach.</strong> A <code>DataLoader</code> that wraps an arbitrary Python iterable and feeds minibatches into PyMC's existing ELBO scaling machinery through a <code>pm.Data</code> placeholder, driven by a callback-free <code>Trainer</code>, plus streaming-compatible ADVI and Pathfinder loops with online convergence monitoring.<br><br>
   <strong>Timeline.</strong> Community bonding May 1&ndash;24, coding from May 25; midterm evaluation July 6&ndash;10, final submission window August 17&ndash;24, 2026.<br><br>
-  <strong>Status.</strong> The DataLoader merged into pymc-extras on August 7 (<a href="https://github.com/pymc-devs/pymc-extras/pull/698">#698</a>). The Trainer, the streaming Pathfinder, and the convergence callback are open in review; the tick-data tutorial is open in pymc-examples (<a href="https://github.com/pymc-devs/pymc-examples/pull/892">#892</a>). The <a href="/gsoc-final-report">final report</a> has the full ledger.</div>
+  <strong>Status.</strong> The DataLoader merged into pymc-extras on August 7 (<a href="https://github.com/pymc-devs/pymc-extras/pull/698">#698</a>) and shipped in version 0.15.0 on September 13. The Trainer pull request (<a href="https://github.com/pymc-devs/pymc-extras/pull/710">#710</a>) was closed on August 29 in favor of the maintainers' rework of minibatching for ADVI (<a href="https://github.com/pymc-devs/pymc-extras/pull/713">#713</a>). The streaming Pathfinder (<a href="https://github.com/pymc-devs/pymc-extras/pull/722">#722</a>), the convergence callback (<a href="https://github.com/pymc-devs/pymc-extras/pull/733">#733</a>) and a follow-up on dataset size (<a href="https://github.com/pymc-devs/pymc-extras/pull/760">#760</a>) are open in review, and so is the tick-data tutorial in pymc-examples (<a href="https://github.com/pymc-devs/pymc-examples/pull/892">#892</a>). The <a href="/gsoc-final-report">final report</a> has the full ledger.</div>
   <div class="card-meta">NumFOCUS / PyMC &middot; <a href="https://summerofcode.withgoogle.com/programs/2026/projects/DQ5CA7dx">GSoC project page</a> &middot; <a href="https://github.com/pymc-devs/pymc-extras">pymc-extras repo</a></div>
 </div>
 
@@ -62,10 +61,10 @@
 <div class="card" style="margin-bottom:28px;">
   <div class="card-label">Deliverables</div>
   <div class="card-desc">
-  <strong><a href="https://github.com/pymc-devs/pymc-extras/pull/698">DataLoader &mdash; pymc-extras#698</a></strong> &middot; merged August 7. Out-of-core minibatches from any re-iterable source: Parquet-native, bounded shuffle buffer, <code>total_size</code> resolved from metadata or one counting pass.<br><br>
-  <strong><a href="https://github.com/pymc-devs/pymc-extras/pull/710">Trainer &mdash; #710</a></strong> &middot; ready for review. Drives ADVI over the stream; validated end to end on 30.7M rows of tick data against a closed-form posterior.<br><br>
+  <strong><a href="https://github.com/pymc-devs/pymc-extras/pull/698">DataLoader &mdash; pymc-extras#698</a></strong> &middot; merged August 7, shipped in pymc-extras 0.15.0. Out-of-core minibatches from any re-iterable source: Parquet-native, bounded shuffle buffer, <code>total_size</code> resolved from metadata or one counting pass.<br><br>
+  <strong><a href="https://github.com/pymc-devs/pymc-extras/pull/710">Trainer &mdash; #710</a></strong> &middot; closed August 29 in favor of <a href="https://github.com/pymc-devs/pymc-extras/pull/713">#713</a>, the maintainers' rework of minibatching for ADVI. It drove ADVI over the stream and was validated end to end on 30.7M rows of tick data against a closed-form posterior.<br><br>
   <strong><a href="https://github.com/pymc-devs/pymc-extras/pull/722">Streaming Pathfinder &mdash; #722</a></strong> &middot; in review. Same-batch curvature pairs and Polyak&ndash;Ruppert tail averaging; the PR states where it degrades as plainly as where it works.<br><br>
-  <strong><a href="https://github.com/pymc-devs/pymc-extras/pull/733">CheckLossConvergence &mdash; #733</a></strong> &middot; opened August 11. Loss-based stopping on adaptive block horizons; one premature stop in 350 held-out still-improving runs, at a rate forty times below the weakest real signal measured.<br><br>
+  <strong><a href="https://github.com/pymc-devs/pymc-extras/pull/733">CheckLossConvergence &mdash; #733</a></strong> &middot; in review. Loss-based stopping on adaptive block horizons; one premature stop in 350 held-out still-improving runs, at a rate forty times below the weakest real signal measured.<br><br>
   <strong><a href="https://github.com/pymc-devs/pymc-examples/pull/892">Streaming tick-data tutorial &mdash; pymc-examples#892</a></strong> &middot; open, in review. Hierarchical hurdle&ndash;Student-t on 300k synthetic rows streamed from Parquet with the merged loader; runs in under a minute; <a href="https://pymcio--892.org.readthedocs.build/projects/examples/en/892/variational_inference/streaming_tick_data.html">rendered preview</a>.
   </div>
 </div>
@@ -95,7 +94,7 @@ Short notes written week by week during the program. A working notebook for the 
 
 <footer>
   <p>Yicheng Yang &middot; CS / Economics / Statistics &middot; University of Illinois Urbana-Champaign<br>
-  yy85@illinois.edu &middot; <a href="https://github.com/YichengYang-Ethan">GitHub</a> &middot; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6468338">SSRN</a></p>
+  <a href="mailto:yy85@illinois.edu">yy85@illinois.edu</a> &middot; <a href="https://scholar.google.com/citations?user=R1-VY4wAAAAJ&amp;hl=en">Google Scholar</a> &middot; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6468338">SSRN</a> &middot; <a href="https://github.com/YichengYang-Ethan">GitHub</a> &middot; <a href="https://www.linkedin.com/in/ethan85">LinkedIn</a></p>
 </footer>
 
 </div>

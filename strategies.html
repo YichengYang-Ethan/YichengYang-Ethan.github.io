@@ -2,96 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2F41NJTYWW"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F41NJTYWW');</script>
-<title>Strategies — Yicheng Yang</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/projects">
+<link rel="canonical" href="https://yichengyang-ethan.github.io/projects">
+<title>Yicheng Yang</title>
 </head>
-<body>
-
-<div class="container">
-
-<nav>
-  <a href="/" class="nav-name">Yicheng Yang</a>
-  <div class="nav-links">
-    <a href="/research">Research</a>
-    <a href="/ai-supply-chain">AI Chain</a>
-    <a href="/strategies" class="active">Strategies</a>
-    <a href="/projects">Projects</a>
-    <a href="/gsoc">GSoC</a>
-    <a href="/about">About</a>
-  </div>
-</nav>
-
-<header>
-  <div class="label">Strategies</div>
-  <h1>Live Strategy Research</h1>
-  <p class="meta">Thesis, signal construction, risk sizing, and ongoing research log for each strategy I'm developing. A working notebook rather than a finished report.</p>
-</header>
-
-<article>
-
-<!-- Framing essay -->
-<a href="/tao-and-technique" style="display:block; text-decoration:none; color:inherit; margin-bottom:40px; padding:22px 26px; background:var(--card-bg); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:4px;">
-  <div class="card-label" style="color:var(--accent); font-family:Inter,sans-serif; font-size:11px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:10px;">Essay &middot; Read first</div>
-  <div class="card-title" style="font-size:22px; font-weight:700; margin-bottom:10px; color:var(--text);">Tao and Technique: A Philosophy of Investing</div>
-  <div class="card-desc" style="font-size:15px; line-height:1.65; color:var(--text-secondary); margin-bottom:12px;">Why these strategies &mdash; and why the ones that aren&rsquo;t here aren&rsquo;t here. My view: investing has only two Taos &mdash; <em>Value</em> and <em>Quant</em>. Everything else is technique. The strategies below are specific expressions of one Tao or the other.</div>
-  <div class="card-meta" style="font-family:Inter,sans-serif; font-size:14px; color:var(--accent); font-weight:500;">Read the essay &rarr;</div>
-</a>
-
-<!-- FLB -->
-<div class="card" style="margin-bottom:28px;">
-  <div class="card-label">Paper trading &middot; Kalshi</div>
-  <div class="card-title" style="font-size:22px;">Favorite&ndash;Longshot Bias (FLB)</div>
-  <div class="card-desc"><strong>Thesis.</strong> Binary event contracts on Kalshi embed a positive pricing wedge &lambda; that overprices longshots relative to favorites. Selling the longshot leg of well-calibrated contracts harvests this risk premium. Calibrated from 271K+ resolved contracts; pooled &lambda;&#770; = 0.187.<br><br>
-  <strong>Universe.</strong> Sports (NBA, NFL, tennis), political events, and macro binaries with sufficient liquidity and a blacklist-driven topic filter.<br><br>
-  <strong>Status.</strong> Paper trading at Square Kettle. Timestamp-fix revealed true win rate ~54% (not 68% as earlier claimed). Go-live pushed 4+ weeks while blacklist widens from 14 &rarr; 18 topics and ultrareview fixes land.</div>
-  <div class="card-meta">Since Oct 2025 &middot; Kalshi &middot; Monte Carlo fill simulation</div>
-</div>
-
-<!-- Holy Grail -->
-<div class="card" style="margin-bottom:28px;">
-  <div class="card-label">Backtested &middot; 27 years</div>
-  <div class="card-title" style="font-size:22px;">Holy Grail &mdash; QQQ/TQQQ Rotation</div>
-  <div class="card-desc"><strong>Thesis.</strong> A simple moving-average regime filter on QQQ decides when to hold 3&times; leveraged TQQQ versus unleveraged QQQ. When the 5-day EMA is above the 200-day EMA, hold TQQQ and ride the trend; otherwise step down to QQQ and keep earning the equity risk premium. One rule, no discretion, ~3&ndash;4 rotations per year.<br><br>
-  <strong>Universe.</strong> QQQ and TQQQ only. Implementable in any US brokerage, ideally tax-advantaged.<br><br>
-  <strong>Status.</strong> Full 1999&ndash;2026 backtest: <strong>15.88% CAGR</strong> vs 10.52% for QQQ B&amp;H and 8.4% for S&amp;P 500 &mdash; <strong>$10K grows to $543K</strong>, 3.6&times; QQQ and 6&times; the S&amp;P. Beats QQQ in <strong>79% of rolling 3-year windows</strong> by an average of 16 percentage points. Rests on published literature: Faber (2007), Gayed &amp; Bilello (Charles H. Dow Award, 2016). Full write-up and equity curves at <a href="/holy-grail">The Holy Grail of Investing</a>.<br><br>
-  <strong>Retail variant (DCA).</strong> Same rule, but with $10K initial + $10K/year of paycheck deposits across 27 years &mdash; <strong>$280K contributed compounds to $25.15M</strong> (XIRR 25.46%, TWR 15.87%). Beats DCA QQQ in <strong>100% of rolling 15-year windows</strong>. Adds an r-rule (initial / annual ratio) calibrating day-zero deployment vs phase-in for any saver profile. Full write-up at <a href="/holy-grail-retail">The Retail Holy Grail</a>.</div>
-  <div class="card-meta">EMA(5)/EMA(200) filter &middot; no discretion &middot; <a href="https://github.com/YichengYang-Ethan/holy-grail-tqqq">Code &rarr;</a></div>
-</div>
-
-<!-- 0DTE -->
-<div class="card" style="margin-bottom:28px;">
-  <div class="card-label">Research &middot; Infra ready</div>
-  <div class="card-title" style="font-size:22px;">0DTE Options</div>
-  <div class="card-desc"><strong>Thesis.</strong> Systematic SPY 0DTE strategy trading the intraday vol-risk-premium and skew dynamics. Academic literature shows persistent short-vol edge with risk-defined structures on 0DTE expiries; the question is execution cost and fill realism, not statistical existence.<br><br>
-  <strong>Universe.</strong> SPY 0DTE options &mdash; defined-risk verticals and iron flies, gated by realized-vs-implied spread and intraday skew.<br><br>
-  <strong>Status.</strong> Infrastructure ready: IB Gateway (paper) wired, Theta Data for historical chains and OI, Greeks computed via BSM. Next: data-layer migration to new Theta API, then first end-to-end backtest on 3&ndash;5 years of minute bars.</div>
-  <div class="card-meta">IBKR paper &middot; Theta Data &middot; Python &middot; <a href="https://github.com/YichengYang-Ethan/0dte-strategy">Code &rarr;</a></div>
-</div>
-
-<!-- Related writing -->
-<div class="section-label" style="margin-top:48px;">Related writing</div>
-<ul class="post-list">
-  <li><a href="/tao-and-technique"><span>Tao and Technique: A Philosophy of Investing</span><span class="post-date">Apr 2026</span></a></li>
-  <li><a href="/holy-grail-retail"><span>The Retail Holy Grail</span><span class="post-date">May 2026</span></a></li>
-  <li><a href="/holy-grail"><span>The Holy Grail of Investing</span><span class="post-date">Apr 2026</span></a></li>
-  <li><a href="/final-four"><span>What Prediction Markets Got Right (and Wrong) During the Final Four</span><span class="post-date">Apr 2026</span></a></li>
-</ul>
-
-<p style="font-family:Inter,sans-serif; font-size:14px; color:var(--text-secondary); margin-top:40px;">
-Each strategy page will grow into a living document: research log, parameter sweeps, out-of-sample results, and post-mortems on what breaks. Updates follow on <a href="https://github.com/YichengYang-Ethan">GitHub</a>.
-</p>
-
-</article>
-
-<footer>
-  <p>Yicheng Yang &middot; CS / Economics / Statistics &middot; University of Illinois Urbana-Champaign<br>
-  yy85@illinois.edu &middot; <a href="https://github.com/YichengYang-Ethan">GitHub</a> &middot; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6468338">SSRN</a></p>
-</footer>
-
-</div>
-</body>
+<body><p>This page has moved to <a href="/projects">Projects</a>.</p></body>
 </html>

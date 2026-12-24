@@ -4,8 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F41NJTYWW"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F41NJTYWW');</script>
-<title>About — Yicheng Yang</title>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2F41NJTYWW');
+</script>
+<title>About &mdash; Yicheng Yang</title>
+<meta name="description" content="Experience, education and honors of Yicheng (Ethan) Yang: prediction-market research, quantitative research at Square Kettle, Google Summer of Code with PyMC, and Prediction@Illinois.">
+<link rel="canonical" href="https://yichengyang-ethan.github.io/about">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yicheng Yang">
+<meta property="og:title" content="About &mdash; Yicheng Yang">
+<meta property="og:description" content="Experience, education and honors of Yicheng (Ethan) Yang: prediction-market research, quantitative research at Square Kettle, Google Summer of Code with PyMC, and Prediction@Illinois.">
+<meta property="og:url" content="https://yichengyang-ethan.github.io/about">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -17,8 +31,6 @@
   <a href="/" class="nav-name">Yicheng Yang</a>
   <div class="nav-links">
     <a href="/research">Research</a>
-    <a href="/ai-supply-chain">AI Chain</a>
-    <a href="/strategies">Strategies</a>
     <a href="/projects">Projects</a>
     <a href="/gsoc">GSoC</a>
     <a href="/about" class="active">About</a>
@@ -31,25 +43,30 @@
 
 <article>
 
-<p>I'm a senior at the University of Illinois Urbana-Champaign (Computer Science, Economics, Statistics &mdash; 4.0 GPA), graduating in May 2027, focused on systematic trading research. My work spans three tracks:</p>
+<p>I'm a senior at the University of Illinois Urbana-Champaign, studying Computer Science &amp; Economics and Statistics with a minor in Mathematics. I graduate in May 2027.</p>
 
-<p><strong>Live strategies.</strong> Favorite-longshot bias risk-premium capture on Kalshi binary contracts. A moving-average rotation between QQQ and TQQQ with a 27-year backtest. A 0DTE options strategy on SPY with an IB/Theta Data pipeline. See <a href="/strategies">Strategies</a>.</p>
+<p>Most of my work is on prediction markets. I wrote a <a href="/research">pricing framework</a> for event contracts, worked on prediction-market strategies at a Chicago trading firm, and maintain <a href="https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent">oracle3</a>, an open-source trading engine for these markets. I also contribute to PyMC, where my <a href="/gsoc-final-report">data loader</a> brings Bayesian models to datasets larger than memory.</p>
 
-<p><strong>Open-source infrastructure.</strong> <a href="https://github.com/YichengYang-Ethan/oracle3">oracle3</a> (autonomous prediction-market trading agent, 500+ stars), <a href="https://github.com/ulab-uiuc/coinjure">Coinjure</a> (U-Lab cross-exchange arbitrage harness on PyPI), and <a href="https://github.com/YichengYang-Ethan/clawdfolio">clawdfolio</a> (portfolio analytics on PyPI, with Fama&ndash;French, GARCH, and a covered-call optimizer).</p>
-
-<p><strong>Pricing-theory research.</strong> A Wang-Transform decomposition of prediction-market prices, calibrated on 290K+ resolved contracts across six platforms. Sole-authored, <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6468338">on SSRN</a>; presented at RBFC 2026 (VU Amsterdam) and the 12th Annual ECON Research Symposium at UIUC.</p>
-
-<p>Participant in the Baruch Pre-MFE Numerical Linear Algebra Seminar.</p>
+<p>I founded <a href="https://predictuiuc.com/">Prediction@Illinois</a>, the prediction-markets research and trading group at UIUC. Away from work I swim, debate, and play Go and Texas hold'em.</p>
 
 <h2>Experience</h2>
 
 <div class="timeline-item">
   <div class="timeline-header">
     <span class="timeline-title">Square Kettle LLC</span>
-    <span class="timeline-date">Mar 2026 &ndash; Aug 2026</span>
+    <span class="timeline-date">Jun &ndash; Aug 2026</span>
   </div>
   <div class="timeline-subtitle">Quantitative Research Intern &middot; Chicago, IL</div>
-  <p style="font-size:15px; color:var(--text-secondary); margin-top:8px;">Favorite-longshot bias risk premium capture on Kalshi. Monte Carlo backtesting with realistic fill simulation. Secured approval for live paper trading.</p>
+  <p class="timeline-text">Developed and deployed a mid-frequency Kalshi strategy based on the favorite&ndash;longshot bias, with Monte Carlo fill simulation and category-level risk filters tested on 3,600+ settled paper trades before going live. Designed FOMC relative-value strategies between Fed funds futures and prediction markets. Built a fail-closed multi-leg execution engine and a low-latency L2 feed handler across about 22,000 Kalshi markets.</p>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-header">
+    <span class="timeline-title">Google Summer of Code, NumFOCUS / PyMC</span>
+    <span class="timeline-date">May &ndash; Sep 2026</span>
+  </div>
+  <div class="timeline-subtitle">Research Contributor, Bayesian Inference &middot; Mentor: Prof. Chris Fonnesbeck, creator of PyMC &middot; Remote</div>
+  <p class="timeline-text">Authored the out-of-core data loader that brings variational Bayesian inference to datasets larger than memory, shipped in pymc-extras 0.15.0. On the Criteo benchmark it cut memory use 21&times; at 150M rows and matched all 14 in-memory posterior means. <a href="/gsoc-final-report">Final report</a></p>
 </div>
 
 <div class="timeline-item">
@@ -58,7 +75,16 @@
     <span class="timeline-date">Jan 2026 &ndash; Present</span>
   </div>
   <div class="timeline-subtitle">Undergraduate Research Assistant &middot; Champaign, IL</div>
-  <p style="font-size:15px; color:var(--text-secondary); margin-top:8px;">Co-authored Coinjure, the lab's open-source platform for LLM agents trading prediction markets, and built its Kalshi data and execution adapters.</p>
+  <p class="timeline-text">Co-authored Coinjure, the lab's open-source platform for LLM agents trading prediction markets, and built its Kalshi data and execution adapters.</p>
+</div>
+
+<div class="timeline-item">
+  <div class="timeline-header">
+    <span class="timeline-title">Illinois Risk Lab, UIUC</span>
+    <span class="timeline-date">Sep &ndash; Dec 2025</span>
+  </div>
+  <div class="timeline-subtitle">Capstone project with RGA (Reinsurance Group of America) &middot; Champaign, IL</div>
+  <p class="timeline-text">Built an actuarially informed neural network to value longevity and pension-risk-transfer treaties. Three sub-networks learn survival terms that an annuity-formula layer turns into cash flows. Held-out present-value error was 0.37%.</p>
 </div>
 
 <div class="timeline-item">
@@ -67,7 +93,7 @@
     <span class="timeline-date">Apr &ndash; Aug 2025</span>
   </div>
   <div class="timeline-subtitle">Quantitative Research Intern &middot; Suzhou, China</div>
-  <p style="font-size:15px; color:var(--text-secondary); margin-top:8px;">Researched cointegrated intercommodity spreads (soybean crush, steel mill margins, PTA vs. methanol) with walk-forward validation, delivering a 1.2 Sharpe ratio, 65% hit rate, and 5% drawdown reduction over a 5-year out-of-sample window (15-year backtest). Contributed to a portfolio ranked in the top 0.3% of the National Futures Trading Competition.</p>
+  <p class="timeline-text">Researched cointegrated intercommodity spreads (soybean crush, steel mill margins, PTA vs. methanol) with walk-forward validation, delivering a 1.2 Sharpe ratio, 65% hit rate, and 5% drawdown reduction over a 5-year out-of-sample window (15-year backtest). Contributed to a portfolio ranked in the top 0.3% of the National Futures Trading Competition.</p>
 </div>
 
 <div class="timeline-item">
@@ -76,7 +102,18 @@
     <span class="timeline-date">Jul &ndash; Sep 2024</span>
   </div>
   <div class="timeline-subtitle">Equity Research Intern &middot; Nanjing, China</div>
-  <p style="font-size:15px; color:var(--text-secondary); margin-top:8px;">Summer internship in equity research at Huatai Securities, a major Chinese securities firm headquartered in Nanjing.</p>
+  <p class="timeline-text">Summer internship in equity research at Huatai Securities, a major Chinese securities firm headquartered in Nanjing.</p>
+</div>
+
+<h2>Leadership</h2>
+
+<div class="timeline-item">
+  <div class="timeline-header">
+    <span class="timeline-title">Prediction@Illinois</span>
+    <span class="timeline-date">2026 &ndash; Present</span>
+  </div>
+  <div class="timeline-subtitle">Founder &amp; President &middot; UIUC prediction-markets research &amp; trading group</div>
+  <p class="timeline-text">Launched industry capstone projects with Kairos, a prediction-market trading platform. Grew the group to 30 members, secured corporate sponsorship, and run weekly paper and market sessions. Organizing a UIUC-wide prediction-market trading competition.</p>
 </div>
 
 <h2>Education</h2>
@@ -86,24 +123,34 @@
     <span class="timeline-title">University of Illinois Urbana-Champaign</span>
     <span class="timeline-date">Expected May 2027</span>
   </div>
-  <div class="timeline-subtitle">B.S. in Computer Science & Economics & Statistics &middot; GPA 4.0/4.0</div>
-  <p style="font-size:15px; color:var(--text-secondary); margin-top:8px;">Baruch Pre-MFE &middot; Dean's List 2023, 2024, 2025<br>
-  First Place, National College Mathematics Competition of China (2024)</p>
+  <div class="timeline-subtitle">B.S. in Computer Science &amp; Economics and Statistics; Minor in Mathematics</div>
+  <p class="timeline-text">Coursework: Real Analysis, Stochastic Processes, Nonlinear Programming, Machine Learning, Algorithms, Time Series, Financial Econometrics, Market Microstructure</p>
 </div>
+
+<h2>Honors</h2>
+
+<ul class="plain-list">
+  <li><strong>Kalshi Midterms Research Grant</strong> (2026), selected. The program awards up to $1 million in total to up to 50 projects. <a href="/research#midterms">About the project</a></li>
+  <li><strong>First Prize, National College Mathematics Competition of China</strong> (2024)</li>
+  <li><strong>Selected for Y Combinator Startup School</strong> (2026)</li>
+  <li><strong>WorldQuant BRAIN Gold Level</strong> (2026)</li>
+  <li><strong>Akuna Capital Options 101 &amp; 201</strong></li>
+</ul>
 
 <h2>Skills</h2>
 
-<p style="font-family:Inter,sans-serif; font-size:15px; line-height:1.8;">
-<strong>Languages:</strong> C++, Python, Java, R, SQL<br>
-<strong>Quantitative:</strong> Monte Carlo, MLE, GARCH/cointegration, time series, Random Forest, LightGBM, PyTorch<br>
-<strong>Infrastructure:</strong> asyncio, WebSocket, REST APIs, FastAPI, Docker, Git, Linux
+<p class="skills">
+<strong>Programming:</strong> Python, C++, R, SQL, MATLAB, Java<br>
+<strong>Quantitative:</strong> Monte Carlo, MLE, GARCH, cointegration, PyTorch, NumPy, pandas, SciPy<br>
+<strong>Infrastructure:</strong> asyncio, WebSocket, REST APIs, Docker, Git, Linux
 </p>
 
-<div class="cta-section" style="margin-top:48px;">
+<div class="cta-section">
   <h3>Get in touch</h3>
-  <p>I'm looking for Summer 2026 quantitative research / trading / SWE internships.</p>
+  <p>Email is the best way to reach me.</p>
   <div class="cta-links">
     <a href="mailto:yy85@illinois.edu" class="primary">yy85@illinois.edu</a>
+    <a href="https://scholar.google.com/citations?user=R1-VY4wAAAAJ&amp;hl=en" class="secondary">Google Scholar</a>
     <a href="https://www.linkedin.com/in/ethan85" class="secondary">LinkedIn</a>
   </div>
 </div>
@@ -112,7 +159,7 @@
 
 <footer>
   <p>Yicheng Yang &middot; CS / Economics / Statistics &middot; University of Illinois Urbana-Champaign<br>
-  yy85@illinois.edu &middot; <a href="https://github.com/YichengYang-Ethan">GitHub</a> &middot; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6468338">SSRN</a></p>
+  <a href="mailto:yy85@illinois.edu">yy85@illinois.edu</a> &middot; <a href="https://scholar.google.com/citations?user=R1-VY4wAAAAJ&amp;hl=en">Google Scholar</a> &middot; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6468338">SSRN</a> &middot; <a href="https://github.com/YichengYang-Ethan">GitHub</a> &middot; <a href="https://www.linkedin.com/in/ethan85">LinkedIn</a></p>
 </footer>
 
 </div>

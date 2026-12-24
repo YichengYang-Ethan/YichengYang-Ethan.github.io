@@ -4,8 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F41NJTYWW"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F41NJTYWW');</script>
-<title>Projects — Yicheng Yang</title>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2F41NJTYWW');
+</script>
+<title>Projects &mdash; Yicheng Yang</title>
+<meta name="description" content="Open-source projects by Yicheng Yang: oracle3, streaming inference for PyMC, FOMC relative value, CME price discovery, and portfolio optimization in CVXPY.">
+<link rel="canonical" href="https://yichengyang-ethan.github.io/projects">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yicheng Yang">
+<meta property="og:title" content="Projects &mdash; Yicheng Yang">
+<meta property="og:description" content="Open-source projects by Yicheng Yang: oracle3, streaming inference for PyMC, FOMC relative value, CME price discovery, and portfolio optimization in CVXPY.">
+<meta property="og:url" content="https://yichengyang-ethan.github.io/projects">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -17,8 +31,6 @@
   <a href="/" class="nav-name">Yicheng Yang</a>
   <div class="nav-links">
     <a href="/research">Research</a>
-    <a href="/ai-supply-chain">AI Chain</a>
-    <a href="/strategies">Strategies</a>
     <a href="/projects" class="active">Projects</a>
     <a href="/gsoc">GSoC</a>
     <a href="/about">About</a>
@@ -28,89 +40,85 @@
 <header>
   <div class="label">Projects</div>
   <h1>Things I've Built</h1>
-  <p class="meta">Open-source tools for prediction markets, portfolio analytics, and quantitative research.</p>
+  <p class="meta">Open-source work on prediction markets, Bayesian inference, and quantitative research.</p>
 </header>
 
 <article>
 
-<!-- oracle3 — hero card -->
-<div class="card" style="margin-bottom:32px;">
-  <div class="card-label">Featured &middot; 500+ &starf;</div>
-  <div class="card-title" style="font-size:24px;">oracle3</div>
-  <div class="card-desc">Autonomous prediction market trading agent deploying Wang Transform pricing, constraint-based arbitrage, and LLM strategies across Kalshi, Polymarket, and Solana. 8 arbitrage + 2 model-driven strategies. 633 tests.</div>
-  <div class="card-meta"><a href="https://github.com/YichengYang-Ethan/oracle3">GitHub &rarr;</a> &middot; <a href="https://yichengyang-ethan.github.io/oracle3/">Docs</a> &middot; Python 3.10+ &middot; Apache 2.0</div>
+<div class="card hero">
+  <div class="card-label">Creator &amp; maintainer &middot; 500+ &starf;</div>
+  <div class="card-title">oracle3</div>
+  <div class="card-desc">Open-source quantitative trading engine for prediction markets. It checks five no-arbitrage relations across related event contracts and solves for the cheapest super-replicating basket at executable order-book prices, net of each venue's fees. A machine-learning layer trained on 349K resolved contracts improved the out-of-sample Brier score by 5.5% over market prices.</div>
+  <div class="card-meta"><a href="https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent">GitHub</a> &middot; <a href="https://yichengyang-ethan.github.io/oracle3-prediction-market-agent/">Docs</a> &middot; <a href="https://pypi.org/project/oracle3/">PyPI</a> &middot; MCP Registry &middot; Python &middot; Apache 2.0</div>
 </div>
 
-<!-- Other projects -->
 <div class="project-grid">
 
   <div class="project-card">
-    <div class="project-name">Coinjure <span class="tag">U-Lab</span></div>
-    <div class="project-desc">Trading agent harness for prediction markets. Cross-exchange arbitrage, auto-pair discovery, and real-time TUI monitor. Co-developed with Haofei Yu under Prof. Jiaxuan You.</div>
-    <div class="project-meta"><a href="https://github.com/ulab-uiuc/coinjure">GitHub</a> &middot; <a href="https://ulab-uiuc.github.io/coinjure/blog/">Blog</a> &middot; pip install coinjure &middot; MIT</div>
+    <div class="project-name">Streaming inference <span class="tag">GSoC 2026</span></div>
+    <div class="project-desc">An out-of-core data loader that brings variational inference to datasets larger than memory. It streams 491M rows of tick data in 6 seconds on a laptop. Shipped in pymc-extras 0.15.0.</div>
+    <div class="project-meta"><a href="/gsoc-final-report">Final report</a> &middot; <a href="https://github.com/pymc-devs/pymc-extras/pull/698">Pull request</a></div>
   </div>
 
-  <a href="https://github.com/YichengYang-Ethan/clawdfolio" class="project-card">
-    <div class="project-name">clawdfolio <span class="tag">PyPI</span></div>
-    <div class="project-desc">Multi-broker portfolio analytics. Fama&ndash;French factor exposure, GARCH forecasting, covered call strategy (83% win rate, +3.0% alpha over 11 years). Supports Longport and Moomoo.</div>
-    <div class="project-meta">pip install clawdfolio &middot; MIT</div>
-  </a>
+  <div class="project-card">
+    <div class="project-name">Coinjure <span class="tag">U Lab</span></div>
+    <div class="project-desc">Open-source platform for LLM agents trading prediction markets, from Prof. Jiaxuan You's lab at UIUC. I co-authored it and built its Kalshi market-data and order-execution adapters.</div>
+    <div class="project-meta"><a href="https://ulab-uiuc.github.io/coinjure/blog/index.html">Project page</a> &middot; <a href="https://github.com/ulab-uiuc/coinjure">GitHub</a> &middot; MIT</div>
+  </div>
 
-  <a href="https://github.com/YichengYang-Ethan/Market-Bubble-Index-Dashboard" class="project-card">
-    <div class="project-name">Market Bubble Index <span class="tag">Live</span></div>
-    <div class="project-desc">7-indicator composite index for market bubble risk. Hybrid 3-layer drawdown model (Lasso + Bayesian Beta-Binomial + EVT/GPD). AUC 0.802. Two strategies beat Buy &amp; Hold in 10-year backtest.</div>
-    <div class="project-meta"><span style="color:var(--accent)">Live dashboard</span> &middot; Python</div>
-  </a>
+  <div class="project-card">
+    <div class="project-name">FOMC Relative Value <span class="tag">Prediction@Illinois</span></div>
+    <div class="project-desc">Calendar-matched Fed funds futures against prediction-market contracts on the same rate decision. Payoff matching, point-in-time data, execution and funding costs, with public checks anyone can run.</div>
+    <div class="project-meta"><a href="https://github.com/YichengYang-Ethan/fed-basis-backtest">GitHub</a> &middot; <a href="https://github.com/YichengYang-Ethan/fed-basis-backtest/blob/main/reports/RESEARCH_BRIEF.pdf">Research brief</a></div>
+  </div>
 
-  <a href="/market-predict" class="project-card">
-    <div class="project-name">market-predict <span class="tag">Live</span></div>
-    <div class="project-desc">Single-page trader dashboard for SPY/QQQ &mdash; spot, options walls, dealer gamma (GEX), cross-asset risk, and Kalshi vs Polymarket vs the Fed path. Snapshot pipeline on GitHub Actions, all free data.</div>
-    <div class="project-meta"><span style="color:var(--accent)">Live dashboard</span> &middot; <a href="https://github.com/YichengYang-Ethan/market-predict">GitHub</a> &middot; Streamlit</div>
-  </a>
+  <div class="project-card">
+    <div class="project-name">Pricing Prediction Markets, replication</div>
+    <div class="project-desc">Code for the paper: Wang-transform maximum likelihood, the stacked panel over a contract's life, and estimates across six platforms, with a data dictionary and a replication guide.</div>
+    <div class="project-meta"><a href="https://github.com/YichengYang-Ethan/prediction-market-pricing">GitHub</a> &middot; <a href="/research">About the paper</a> &middot; MIT</div>
+  </div>
 
-  <a href="https://github.com/YichengYang-Ethan/vol-regime-toolkit" class="project-card">
-    <div class="project-name">vol-regime-toolkit</div>
-    <div class="project-desc">Volatility regime analysis for systematic options selling. IV percentile tracking, realized vol (close-to-close + Parkinson), GARCH(1,1) forecasting, correlation regime monitor.</div>
-    <div class="project-meta">Python &middot; MIT</div>
-  </a>
+  <div class="project-card">
+    <div class="project-name">Price discovery on CME ladders</div>
+    <div class="project-desc">Which contract finds the price first, the E-mini or the Micro? C programs decode CME MDP 3.0 packet captures and rebuild the order books. Python estimates information shares across contract sizes.</div>
+    <div class="project-meta"><a href="https://github.com/YichengYang-Ethan/cme-ladder-price-discovery">GitHub</a> &middot; C &middot; Python</div>
+  </div>
 
-  <a href="https://github.com/YichengYang-Ethan/prediction-market-pricing" class="project-card">
-    <div class="project-name">prediction-market-pricing</div>
-    <div class="project-desc">Replication code for the main paper. Wang MLE, stacked panel, cross-platform validation, external benchmark. Full pipeline with data dictionary.</div>
-    <div class="project-meta">Python &middot; MIT</div>
-  </a>
+  <div class="project-card">
+    <div class="project-name">CVXPY Finance Cookbook</div>
+    <div class="project-desc">Worked examples of portfolio optimization in CVXPY: mean-variance with transaction costs, Spinu risk parity, and Black&ndash;Litterman, written so that repeated solves stay fast.</div>
+    <div class="project-meta"><a href="https://github.com/YichengYang-Ethan/cvxpy-finance">GitHub</a> &middot; Python &middot; MIT</div>
+  </div>
 
-  <a href="https://github.com/YichengYang-Ethan/vibeathon" class="project-card">
-    <div class="project-name">vibeathon <span class="tag">HackIllinois</span></div>
-    <div class="project-desc">50 LLM agents (historical/contemporary figures with 17-dimension personalities) autonomously form teams, brainstorm, and produce hackathon proposals. 263 simulation rounds.</div>
-    <div class="project-meta"><span style="color:var(--accent)">Replay</span> &middot; <span style="color:var(--accent)">Arena</span></div>
-  </a>
+  <div class="project-card">
+    <div class="project-name">Kalshi market structure</div>
+    <div class="project-desc">A map of which Kalshi markets are bound together by their settlement rules and which merely move together. About 28,000 price constraints in 42 verified families.</div>
+    <div class="project-meta"><a href="https://github.com/YichengYang-Ethan/kalshi-market-structure">GitHub</a> &middot; Python &middot; MIT</div>
+  </div>
 
-  <a href="https://github.com/YichengYang-Ethan/investment-dashboard" class="project-card">
-    <div class="project-name">investment-dashboard <span class="tag">React</span></div>
-    <div class="project-desc">Interactive portfolio dashboard with P&amp;L charts, holdings analysis, risk radar, and CSV upload from real broker data. React + TypeScript + Recharts.</div>
-    <div class="project-meta"><span style="color:var(--accent)">Live demo</span> &middot; TypeScript</div>
-  </a>
-
-  <a href="https://github.com/YichengYang-Ethan/crypto-return-prediction-kaggle" class="project-card">
-    <div class="project-name">crypto-return-prediction</div>
-    <div class="project-desc">24-hour crypto return prediction with LightGBM ensemble across 355 assets. HKU Web3 Quant competition.</div>
-    <div class="project-meta">Jupyter &middot; Python</div>
-  </a>
-
-  <a href="https://github.com/YichengYang-Ethan/ESG-Driven-Stock-Value-Prediction" class="project-card">
-    <div class="project-name">ESG Stock Prediction</div>
-    <div class="project-desc">Stock value prediction using ESG factors. Random Forest with walk-forward backtesting.</div>
-    <div class="project-meta">Jupyter &middot; Python</div>
-  </a>
+  <div class="project-card">
+    <div class="project-name">clawdfolio</div>
+    <div class="project-desc">Portfolio analytics across brokers: Fama&ndash;French factor exposure, GARCH volatility forecasts, option Greeks, and a covered-call backtester.</div>
+    <div class="project-meta"><a href="https://github.com/YichengYang-Ethan/clawdfolio">GitHub</a> &middot; <a href="https://pypi.org/project/clawdfolio/">PyPI</a> &middot; MIT</div>
+  </div>
 
 </div>
+
+<div class="section-label">Merged upstream</div>
+<ul class="post-list">
+  <li><a href="https://github.com/pymc-devs/pymc-extras/pull/698"><span>pymc-extras #698: out-of-core DataLoader for minibatch ADVI</span><span class="post-date">Aug 2026</span></a></li>
+  <li><a href="https://github.com/pymc-devs/pymc-examples/pull/886"><span>pymc-examples #886: correction to the variational inference quickstart</span><span class="post-date">Jun 2026</span></a></li>
+  <li><a href="https://github.com/pymc-devs/pymc-examples/pull/882"><span>pymc-examples #882: variational API quickstart updated for PyMC 6</span><span class="post-date">May 2026</span></a></li>
+  <li><a href="https://github.com/cvxpy/cvxpy/pull/3256"><span>CVXPY #3256: TypeError fix in DQCP lazy constraints</span><span class="post-date">Mar 2026</span></a></li>
+</ul>
+
+<p class="more"><a href="https://github.com/YichengYang-Ethan">More on GitHub &rarr;</a></p>
 
 </article>
 
 <footer>
   <p>Yicheng Yang &middot; CS / Economics / Statistics &middot; University of Illinois Urbana-Champaign<br>
-  yy85@illinois.edu &middot; <a href="https://github.com/YichengYang-Ethan">GitHub</a> &middot; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6468338">SSRN</a></p>
+  <a href="mailto:yy85@illinois.edu">yy85@illinois.edu</a> &middot; <a href="https://scholar.google.com/citations?user=R1-VY4wAAAAJ&amp;hl=en">Google Scholar</a> &middot; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6468338">SSRN</a> &middot; <a href="https://github.com/YichengYang-Ethan">GitHub</a> &middot; <a href="https://www.linkedin.com/in/ethan85">LinkedIn</a></p>
 </footer>
 
 </div>

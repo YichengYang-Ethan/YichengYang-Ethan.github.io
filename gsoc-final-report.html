@@ -6,6 +6,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F41NJTYWW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F41NJTYWW');</script>
 <title>GSoC 2026 Final Report &mdash; Streaming Variational Inference for PyMC &mdash; Yicheng Yang</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Final work product for Google Summer of Code 2026 with NumFOCUS / PyMC: an out-of-core DataLoader (merged, shipped in pymc-extras 0.15.0), a Trainer, a streaming Pathfinder, a loss-based stopping rule, and a tick-data tutorial. What was built, what merged, what is left, with links to every pull request.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
@@ -69,8 +70,6 @@
   <a href="/" class="nav-name">Yicheng Yang</a>
   <div class="nav-links">
     <a href="/research">Research</a>
-    <a href="/ai-supply-chain">AI Chain</a>
-    <a href="/strategies">Strategies</a>
     <a href="/projects">Projects</a>
     <a href="/gsoc" class="active">GSoC</a>
     <a href="/about">About</a>
@@ -88,6 +87,7 @@
 
 <div class="callout">
   <p><strong>What this page is.</strong> The final report for my Google Summer of Code 2026 project with NumFOCUS / PyMC: what I set out to build, what I built, how each piece was validated, what merged, and what is still in review. Every claim links to a pull request, a notebook output, or checked-in raw data. The report records the state on 18 August 2026, with the install instructions updated for the pymc-extras 0.15 release.</p>
+  <p style="margin-top:12px;"><strong>Update, December 2026.</strong> The DataLoader shipped in pymc-extras 0.15.0 on 13 September. The Trainer pull request (<a href="https://github.com/pymc-devs/pymc-extras/pull/710">#710</a>) was closed on 29 August in favor of the maintainers' rework of minibatching for ADVI (<a href="https://github.com/pymc-devs/pymc-extras/pull/713">#713</a>). <a href="https://github.com/pymc-devs/pymc-extras/pull/722">#722</a>, <a href="https://github.com/pymc-devs/pymc-extras/pull/733">#733</a> and <a href="https://github.com/pymc-devs/pymc-examples/pull/892">pymc-examples #892</a> are still in review.</p>
 </div>
 
 <div class="stats-row results-row">
@@ -369,7 +369,7 @@ with model:
 
 <footer>
   <p>Yicheng Yang &middot; CS / Economics / Statistics &middot; University of Illinois Urbana-Champaign<br>
-  yy85@illinois.edu &middot; <a href="https://github.com/YichengYang-Ethan">GitHub</a> &middot; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6468338">SSRN</a></p>
+  <a href="mailto:yy85@illinois.edu">yy85@illinois.edu</a> &middot; <a href="https://scholar.google.com/citations?user=R1-VY4wAAAAJ&amp;hl=en">Google Scholar</a> &middot; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6468338">SSRN</a> &middot; <a href="https://github.com/YichengYang-Ethan">GitHub</a> &middot; <a href="https://www.linkedin.com/in/ethan85">LinkedIn</a></p>
 </footer>
 
 </div>

@@ -4,10 +4,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F41NJTYWW"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2F41NJTYWW');</script>
-<title>Yicheng Yang</title>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2F41NJTYWW');
+</script>
+<title>Yicheng (Ethan) Yang</title>
+<meta name="description" content="Yicheng (Ethan) Yang, University of Illinois Urbana-Champaign. Research on pricing prediction markets, streaming Bayesian inference in PyMC, and open-source trading tools.">
+<link rel="canonical" href="https://yichengyang-ethan.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yicheng Yang">
+<meta property="og:title" content="Yicheng (Ethan) Yang">
+<meta property="og:description" content="Yicheng (Ethan) Yang, University of Illinois Urbana-Champaign. Research on pricing prediction markets, streaming Bayesian inference in PyMC, and open-source trading tools.">
+<meta property="og:url" content="https://yichengyang-ethan.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Yicheng Yang",
+  "alternateName": "Ethan Yang",
+  "url": "https://yichengyang-ethan.github.io/",
+  "email": "mailto:yy85@illinois.edu",
+  "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign"},
+  "sameAs": [
+    "https://scholar.google.com/citations?user=R1-VY4wAAAAJ",
+    "https://ssrn.com/abstract=6468338",
+    "https://github.com/YichengYang-Ethan",
+    "https://www.linkedin.com/in/ethan85"
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -17,8 +48,6 @@
   <a href="/" class="nav-name">Yicheng Yang</a>
   <div class="nav-links">
     <a href="/research">Research</a>
-    <a href="/ai-supply-chain">AI Chain</a>
-    <a href="/strategies">Strategies</a>
     <a href="/projects">Projects</a>
     <a href="/gsoc">GSoC</a>
     <a href="/about">About</a>
@@ -26,7 +55,7 @@
 </nav>
 
 <header>
-  <h1>Yicheng Yang</h1>
+  <h1>Yicheng (Ethan) Yang</h1>
   <p class="subtitle">Prediction markets, Bayesian inference, and statistical learning.</p>
   <p class="meta">CS &middot; Economics &middot; Statistics &ensp;|&ensp; University of Illinois Urbana-Champaign<br>
     <a href="mailto:yy85@illinois.edu">Email</a> &middot;
@@ -39,65 +68,70 @@
 
 <article>
 
-<p style="font-size:17px; margin-bottom:32px;">I'm a senior at the University of Illinois Urbana-Champaign (CS &middot; Economics &middot; Statistics, 4.0 GPA), graduating in May 2027. I work on prediction markets, Bayesian inference, and statistical learning, and I build open-source tools: <a href="https://github.com/YichengYang-Ethan/oracle3">oracle3</a>, <a href="https://github.com/ulab-uiuc/coinjure">Coinjure</a>, and <a href="https://github.com/YichengYang-Ethan/clawdfolio">clawdfolio</a>.</p>
+<p class="lead">I'm a senior at the University of Illinois Urbana-Champaign, studying Computer Science &amp; Economics and Statistics with a minor in Mathematics. I graduate in May 2027.</p>
 
-<!-- Featured -->
+<p class="lead">I study how markets price events that no traded asset can hedge. My paper on this question is under review at <em>Quantitative Finance</em>. In summer 2026 I was a quantitative research intern at Square Kettle, a Chicago trading firm, and wrote the out-of-core data loader now shipped in pymc-extras for Google Summer of Code. I also created and maintain <a href="https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent">oracle3</a>, an open-source trading engine for prediction markets.</p>
+
+<div class="section-label">Research</div>
 <div class="featured-grid">
-  <a href="/research" class="card" style="text-decoration:none; color:inherit;">
-    <div class="card-label">Research Paper</div>
+  <a href="/research" class="card">
+    <div class="card-label">Paper &middot; Under review</div>
     <div class="card-title">Pricing Prediction Markets</div>
-    <div class="card-desc">Wang Transform decomposition across 291,309 contracts on 6 platforms. Pooled &lambda; = 0.183.</div>
-    <div class="card-meta">Sole author &middot; Presented at RBFC 2026 and the UIUC ECON Research Symposium &middot; <span style="color:var(--accent)">SSRN &rarr;</span></div>
+    <div class="card-desc">Event contracts are binary options in an incomplete market. The paper asks which pricing measure the market selects, and tests the answer on 291,309 resolved contracts from six platforms.</div>
+    <div class="card-meta">Sole author &middot; Presented at RBFC 2026, VU Amsterdam &middot; <span class="go">Read more &rarr;</span></div>
   </a>
-  <a href="/gsoc-final-report" class="card" style="text-decoration:none; color:inherit;">
+  <a href="/gsoc-final-report" class="card">
     <div class="card-label">Google Summer of Code 2026</div>
     <div class="card-title">Streaming Variational Inference in PyMC</div>
-    <div class="card-desc">Out-of-core DataLoader for minibatch variational inference, merged and shipped in pymc-extras 0.15.0. A streaming Pathfinder and a loss-based convergence check are in review.</div>
-    <div class="card-meta">NumFOCUS / PyMC &middot; 350-hour project &middot; <span style="color:var(--accent)">Final report &rarr;</span></div>
+    <div class="card-desc">An out-of-core data loader that lets PyMC fit Bayesian models to datasets larger than memory. Merged and shipped in pymc-extras 0.15.0.</div>
+    <div class="card-meta">NumFOCUS / PyMC &middot; 350-hour project &middot; <span class="go">Final report &rarr;</span></div>
+  </a>
+  <a href="/research#midterms" class="card wide">
+    <div class="card-label">Kalshi Midterms Research Grant 2026 &middot; Selected</div>
+    <div class="card-title">When Did Kalshi See the Wave?</div>
+    <div class="card-desc">Shared risk and election-night repricing in the 2026 midterms: how much the races were priced to move together before the vote, and how fast the swing reached states that were still voting.</div>
+    <div class="card-meta">A program of up to $1 million in total &middot; Work in progress &middot; <span class="go">About the project &rarr;</span></div>
   </a>
 </div>
 
-<!-- Projects -->
-<div class="section-label" style="margin-top:48px;">Projects</div>
+<div class="section-label">Projects</div>
 <div class="project-grid">
-  <a href="https://github.com/YichengYang-Ethan/oracle3" class="project-card">
+  <a href="https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent" class="project-card">
     <div class="project-name">oracle3</div>
-    <div class="project-desc">Open-source engine and MCP server for prediction markets. Its LightGBM layer, trained on 349K resolved contracts, cut out-of-sample Brier score by 5.5% versus market prices under purged walk-forward cross-validation.</div>
+    <div class="project-desc">Open-source quantitative trading engine for prediction markets. It finds the cheapest super-replicating basket across related contracts, net of fees. Its machine-learning layer, trained on 349K resolved contracts, improved the out-of-sample Brier score by 5.5% over market prices.</div>
     <div class="project-meta">500+ &starf; on GitHub &middot; PyPI &middot; MCP Registry</div>
   </a>
   <div class="project-card">
-    <div class="project-name">Coinjure <span class="tag">U-Lab</span></div>
-    <div class="project-desc">Trading-agent harness for prediction markets from U Lab at UIUC, with Haofei Yu, Yuxiang Liu, and Prof. Jiaxuan You. I built its Kalshi data and execution adapters.</div>
+    <div class="project-name">Coinjure <span class="tag">U Lab</span></div>
+    <div class="project-desc">Open-source platform for LLM agents trading prediction markets, from Prof. Jiaxuan You's lab at UIUC. I co-authored it and built its Kalshi market-data and order-execution adapters.</div>
     <div class="project-meta"><a href="https://ulab-uiuc.github.io/coinjure/blog/index.html">Project page</a> &middot; <a href="https://github.com/ulab-uiuc/coinjure">GitHub</a> &middot; MIT</div>
   </div>
-  <a href="https://github.com/YichengYang-Ethan/Market-Bubble-Index-Dashboard" class="project-card">
-    <div class="project-name">Market Bubble Index</div>
-    <div class="project-desc">7-indicator composite with Lasso / Bayesian / EVT ensemble. AUC 0.802 for drawdown detection.</div>
-    <div class="project-meta"><span style="color:var(--accent)">Live demo</span> &middot; Python</div>
+  <a href="https://github.com/YichengYang-Ethan/fed-basis-backtest" class="project-card">
+    <div class="project-name">FOMC Relative Value</div>
+    <div class="project-desc">Fed funds futures and prediction markets price the same rate decisions. The project matches the two contract by contract and counts execution, funding and rate-drift costs.</div>
+    <div class="project-meta">Prediction@Illinois &middot; Python</div>
   </a>
-  <a href="https://github.com/YichengYang-Ethan/clawdfolio" class="project-card">
-    <div class="project-name">clawdfolio</div>
-    <div class="project-desc">Portfolio analytics on PyPI. Fama&ndash;French, GARCH, covered call optimization (83% win rate).</div>
-    <div class="project-meta">pip install clawdfolio</div>
+  <a href="/research#rga" class="project-card">
+    <div class="project-name">Longevity Treaty Valuation <span class="tag">RGA</span></div>
+    <div class="project-desc">Capstone with RGA (Reinsurance Group of America). An actuarially informed neural network that values longevity and pension-risk-transfer treaties, with a held-out present-value error of 0.37%.</div>
+    <div class="project-meta">Illinois Risk Lab &middot; Fall 2025</div>
   </a>
 </div>
 
-<p style="font-family:Inter,sans-serif; font-size:14px; color:var(--text-secondary); margin-top:8px;">
-  <a href="/projects">All projects &rarr;</a>
-</p>
+<p class="more"><a href="/projects">All projects &rarr;</a></p>
 
-<!-- Notes -->
-<div class="section-label" style="margin-top:48px;">Notes</div>
+<div class="section-label">Presentations and notes</div>
 <ul class="post-list">
-  <li><a href="/tao-and-technique"><span>Tao and Technique: A Philosophy of Investing</span><span class="post-date">Apr 2026</span></a></li>
-  <li><a href="/final-four"><span>What Prediction Markets Got Right (and Wrong) During the Final Four</span><span class="post-date">Apr 2026</span></a></li>
+  <li><a href="/research#talks"><span>Research in Behavioral Finance Conference (RBFC), VU Amsterdam</span><span class="post-date">Sep 2026</span></a></li>
+  <li><a href="/research#talks"><span>12th Annual ECON Research Symposium, UIUC</span><span class="post-date">Apr 2026</span></a></li>
+  <li><a href="/final-four"><span>Case study: Kalshi and Polymarket during the Final Four</span><span class="post-date">Apr 2026</span></a></li>
 </ul>
 
 </article>
 
 <footer>
   <p>Yicheng Yang &middot; CS / Economics / Statistics &middot; University of Illinois Urbana-Champaign<br>
-  yy85@illinois.edu &middot; <a href="https://github.com/YichengYang-Ethan">GitHub</a> &middot; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6468338">SSRN</a></p>
+  <a href="mailto:yy85@illinois.edu">yy85@illinois.edu</a> &middot; <a href="https://scholar.google.com/citations?user=R1-VY4wAAAAJ&amp;hl=en">Google Scholar</a> &middot; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6468338">SSRN</a> &middot; <a href="https://github.com/YichengYang-Ethan">GitHub</a> &middot; <a href="https://www.linkedin.com/in/ethan85">LinkedIn</a></p>
 </footer>
 
 </div>
