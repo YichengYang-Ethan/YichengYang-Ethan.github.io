@@ -9,11 +9,11 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Notes from Google Summer of Code 2026 with NumFOCUS / PyMC: streaming variational inference for datasets that don't fit in memory.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261224">
+<link rel="stylesheet" href="/style.css?v=20261224b">
 </head>
 <body>
 
-<div class="container">
+<div class="container wide">
 
 <nav>
   <a href="/" class="nav-name">Yicheng Yang</a>
@@ -31,6 +31,8 @@
   <p class="meta">A 12-week Google Summer of Code project with NumFOCUS / PyMC. Extending PyMC's variational inference (ADVI and Pathfinder) to handle datasets that don't fit in memory.</p>
 </header>
 
+<div class="layout">
+
 <article>
 
 <!-- Final report -->
@@ -39,7 +41,7 @@
 </div>
 
 <!-- Project framing card -->
-<div class="card" style="margin-bottom:28px;">
+<div class="card" id="project" style="margin-bottom:28px;">
   <div class="card-label">Project &middot; GSoC 2026</div>
   <div class="card-title" style="font-size:22px;">Streaming Variational Inference for Large Datasets</div>
   <div class="card-desc"><strong>Mentors.</strong> Chris Fonnesbeck (<a href="https://github.com/fonnesbeck">@fonnesbeck</a>, Nashville) and Rob Zinkov (<a href="https://github.com/zaxtax">@zaxtax</a>, Berlin).<br><br>
@@ -51,14 +53,14 @@
 </div>
 
 <!-- Why it matters -->
-<div class="card" style="margin-bottom:28px;">
+<div class="card" id="why" style="margin-bottom:28px;">
   <div class="card-label">Why it matters</div>
   <div class="card-desc"><strong>The result.</strong> PyMC had no supported out-of-core path for VI: minibatching starts from arrays already in memory, and Pathfinder needs full-data gradients. This adds that path as a tested library layer. On the public Criteo 1&nbsp;TB benchmark the streaming posterior matches an ordinary in-memory fit across all 14 coefficients, while peak memory stays flat at about 0.7&nbsp;GB from 1 million to 150 million rows; the in-memory baseline reaches 15.7&nbsp;GB at 150 million and, at the measured slope, would exhaust a 26&nbsp;GB machine near 238 million rows &mdash; a small fraction of the full 4.4&nbsp;billion. The gain isn't speed; it's inference on data you otherwise couldn't touch.<br><br>
   <strong>The design.</strong> The abstraction this needed turned out to be one people already know &mdash; PyTorch's <code>DataLoader</code> and <code>Trainer</code> &mdash; so that is what it is called. <code>loader.total_size</code> carries <code>N</code> for the ELBO rescaling, <code>len(loader)</code> counts batches per epoch exactly as it does in torch, and there is nothing new to learn.</div>
 </div>
 
 <!-- Deliverables -->
-<div class="card" style="margin-bottom:28px;">
+<div class="card" id="deliverables" style="margin-bottom:28px;">
   <div class="card-label">Deliverables</div>
   <div class="card-desc">
   <strong><a href="https://github.com/pymc-devs/pymc-extras/pull/698">DataLoader &mdash; pymc-extras#698</a></strong> &middot; merged August 7, shipped in pymc-extras 0.15.0. Out-of-core minibatches from any re-iterable source: Parquet-native, bounded shuffle buffer, <code>total_size</code> resolved from metadata or one counting pass.<br><br>
@@ -70,7 +72,7 @@
 </div>
 
 <!-- Weekly notes -->
-<div class="section-label" style="margin-top:48px;">Weekly notes</div>
+<div class="section-label" id="notes" style="margin-top:48px;">Weekly notes</div>
 <ul class="post-list">
   <li><a href="/gsoc-week-12">Week 12 &mdash; Merged, and the seven commits I read like a textbook</a></li>
   <li><a href="/gsoc-week-11">Week 11 &mdash; Three dead designs, and the two gates that killed them</a></li>
@@ -91,6 +93,19 @@ Short notes written week by week during the program. A working notebook for the 
 </p>
 
 </article>
+
+<aside class="side contents">
+  <div class="side-label">On this page</div>
+  <ul>
+    <li><a href="/gsoc-final-report">Final report</a></li>
+    <li><a href="#project">The project</a></li>
+    <li><a href="#why">Why it matters</a></li>
+    <li><a href="#deliverables">Deliverables</a></li>
+    <li><a href="#notes">Weekly notes</a></li>
+  </ul>
+</aside>
+
+</div>
 
 <footer>
   <p>Yicheng Yang &middot; CS / Economics / Statistics &middot; University of Illinois Urbana-Champaign<br>

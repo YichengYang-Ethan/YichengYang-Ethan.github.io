@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261224">
+<link rel="stylesheet" href="/style.css?v=20261224b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,9 +40,9 @@
 }
 </script>
 </head>
-<body>
+<body id="top">
 
-<div class="container">
+<div class="container wide">
 
 <nav>
   <a href="/" class="nav-name">Yicheng Yang</a>
@@ -54,43 +54,47 @@
   </div>
 </nav>
 
-<header>
+<header class="hero">
+<div>
   <h1>Yicheng (Ethan) Yang</h1>
   <p class="subtitle">Quantitative finance research and prediction markets.</p>
-  <p class="meta">CS &middot; Economics &middot; Statistics &ensp;|&ensp; University of Illinois Urbana-Champaign<br>
+  <p class="meta">CS &middot; Economics &middot; Statistics<br>
+    University of Illinois Urbana-Champaign<br>
     <a href="mailto:yy85@illinois.edu">Email</a> &middot;
     <a href="https://scholar.google.com/citations?user=R1-VY4wAAAAJ&amp;hl=en">Google Scholar</a> &middot;
     <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6468338">SSRN</a> &middot;
     <a href="https://github.com/YichengYang-Ethan">GitHub</a> &middot;
     <a href="https://www.linkedin.com/in/ethan85">LinkedIn</a>
   </p>
+</div>
+<div class="hero-text">
+<p class="lead">I'm a senior at the University of Illinois Urbana-Champaign, studying Computer Science &amp; Economics and Statistics with a minor in Mathematics. I graduate in May 2027.</p>
+
+<p class="lead">I study how markets price events that no traded asset can hedge. My paper on this question is under review at <em>Quantitative Finance</em>. In summer 2026 I was a quantitative research intern at Square Kettle, a Chicago trading firm, and wrote the out-of-core data loader now shipped in pymc-extras for Google Summer of Code. I also created and maintain <a href="https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent">oracle3</a>, an open-source trading engine for prediction markets.</p>
+</div>
 </header>
 
 <article>
 
-<p class="lead">I'm a senior at the University of Illinois Urbana-Champaign, studying Computer Science &amp; Economics and Statistics with a minor in Mathematics. I graduate in May 2027.</p>
-
-<p class="lead">I study how markets price events that no traded asset can hedge. My paper on this question is under review at <em>Quantitative Finance</em>. In summer 2026 I was a quantitative research intern at Square Kettle, a Chicago trading firm, and wrote the out-of-core data loader now shipped in pymc-extras for Google Summer of Code. I also created and maintain <a href="https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent">oracle3</a>, an open-source trading engine for prediction markets.</p>
-
 <div class="section-label">Research</div>
-<div class="featured-grid">
+<div class="featured-grid three">
   <a href="/research" class="card">
     <div class="card-label">Paper &middot; Under review</div>
     <div class="card-title">Pricing Prediction Markets</div>
-    <div class="card-desc">Event contracts are binary options in an incomplete market. The paper asks which pricing measure the market selects, and tests the answer on 291,309 resolved contracts from six platforms.</div>
+    <div class="card-desc">Event contracts are binary options in an incomplete market. The paper asks which pricing measure the market selects, and tests the answer on 291,309 resolved contracts from six platforms. The gap between price and probability changes size, and even sign, from one platform to another.</div>
     <div class="card-meta">Sole author &middot; Presented at RBFC 2026, VU Amsterdam &middot; <span class="go">Read more &rarr;</span></div>
   </a>
   <a href="/gsoc-final-report" class="card">
     <div class="card-label">Google Summer of Code 2026</div>
     <div class="card-title">Streaming Variational Inference in PyMC</div>
-    <div class="card-desc">An out-of-core data loader that lets PyMC fit Bayesian models to datasets larger than memory. Merged and shipped in pymc-extras 0.15.0.</div>
+    <div class="card-desc">An out-of-core data loader that lets PyMC fit Bayesian models to datasets larger than memory. Merged and shipped in pymc-extras 0.15.0. On the Criteo benchmark it cut memory use 21&times; at 150M rows and matched all 14 in-memory posterior means.</div>
     <div class="card-meta">NumFOCUS / PyMC &middot; 350-hour project &middot; <span class="go">Final report &rarr;</span></div>
   </a>
   <a href="/research#midterms" class="card wide">
-    <div class="card-label">Kalshi Midterms Research Grant 2026 &middot; Selected</div>
-    <div class="card-title">When Did Kalshi See the Wave? Shared Risk and Election-Night Repricing in the 2026 Midterms</div>
-    <div class="card-desc">Races in a national election share risk. If one state swings further than expected, others are likely to swing too. The project asks how much of that shared risk was in prices before the vote, and how fast the national swing reached races where people were still voting.</div>
-    <div class="card-meta">A program of up to $1 million in total for up to 50 projects &middot; Work in progress &middot; <span class="go">About the project &rarr;</span></div>
+    <div class="card-label">Kalshi Midterms Research Grant</div>
+    <div class="card-title">When Did Kalshi See the Wave?</div>
+    <div class="card-desc">Shared risk and election-night repricing in the 2026 midterms. The project asks how much of the risk that races share was in prices before the vote, and how fast the national swing reached races where people were still voting.</div>
+    <div class="card-meta">Selected, 2026 &middot; A program of up to $1 million in total &middot; Work in progress &middot; <span class="go">About the project &rarr;</span></div>
   </a>
 </div>
 

@@ -21,12 +21,12 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261224">
-<script defer src="/charts.js?v=20261224"></script>
+<link rel="stylesheet" href="/style.css?v=20261224b">
+<script defer src="/charts.js?v=20261224b"></script>
 </head>
-<body>
+<body id="top">
 
-<div class="container">
+<div class="container wide">
 
 <nav>
   <a href="/" class="nav-name">Yicheng Yang</a>
@@ -44,6 +44,8 @@
   <p class="meta">Yicheng Yang &middot; April 5, 2026 &middot; Revised December 2026</p>
 </header>
 
+<div class="layout">
+
 <article>
 
 <p>Illinois made the Final Four for the first time since 2005. If you were anywhere near campus last night, you know what that means: watch parties everywhere, the bars on Green Street packed before tipoff, the whole town locked in. I was in there with more than a thousand classmates, losing my mind like everyone else when we briefly took the lead in the first half.</p>
@@ -52,11 +54,11 @@
 
 <p>The prices moved with the game. They did not match the win probability I calculated from the score. (The game itself, unfortunately, did not go our way.)</p>
 
-<h2>The Data</h2>
+<h2 id="data">The Data</h2>
 
 <p>My collector ran from 3:51 PM to 7:38 PM CT on April 4, covering the full Illinois&ndash;UConn semifinal. It captured 657 Kalshi and 857 Polymarket observations on the game-winner contract. ESPN's play-by-play adds 439 plays, 74 of them scoring. UConn won 71&ndash;62.</p>
 
-<h2>The Price Trajectory</h2>
+<h2 id="prices">The Price Trajectory</h2>
 
 <p>Before tipoff both platforms had Illinois near 55%, and sportsbooks had us as two-point favorites. We held a 22&ndash;21 lead late in the first half, and that was the moment the room was loudest. Illinois never led again after the 5:02 mark. UConn was up eight at halftime and 14 with under ten minutes left, which was painful to watch in person but fascinating to watch on the price chart.</p>
 
@@ -84,7 +86,7 @@
 
 <p>The two platforms also disagreed with each other, by ten points or more in about a fifth of the observations. Part of that is how the data were recorded. The script asked each API separately, and the price I got from Polymarket stood still at 30.5 cents from 6:09 to 6:35 PM, while Kalshi's fell from the same level to as low as 13.5.</p>
 
-<h2>Prices Against the Score</h2>
+<h2 id="score">Prices Against the Score</h2>
 
 <p>I built a simple win-probability model from the score and the time left. It correlates at <em>r</em> = 0.98 with ESPN's model. At every market tick I then computed <em>&lambda;</em>, the gap between price and probability on the probit scale that the paper uses. Over the whole game it averaged +0.57 on Kalshi and +0.64 on Polymarket.</p>
 
@@ -116,7 +118,7 @@
 
 <p>While the game was open, with the score model between 35% and 55%, <em>&lambda;</em> averaged +0.13 on both platforms. In a narrower range it shrinks, and on Polymarket it turns slightly negative. Against ESPN's model it is negative over the same minutes. Kalshi's UConn contract averaged &minus;0.13 then, the mirror image of the Illinois contract.</p>
 
-<h2>What One Game Can Say</h2>
+<h2 id="one-game">What One Game Can Say</h2>
 
 <p>This is a single game, and it says nothing general about how these markets price risk. The size of the wedge here depends on whose probability I subtract. Resolved contracts avoid that problem, because the outcome is known and no model of the game is needed. That is the approach in the paper.</p>
 
@@ -127,6 +129,19 @@
 <p class="more"><a href="/research">The paper: Pricing Prediction Markets &rarr;</a></p>
 
 </article>
+
+<aside class="side contents">
+  <div class="side-label">On this page</div>
+  <ul>
+    <li><a href="#data">The data</a></li>
+    <li><a href="#prices">The price trajectory</a></li>
+    <li><a href="#score">Prices against the score</a></li>
+    <li><a href="#one-game">What one game can say</a></li>
+    <li><a href="/research">The paper</a></li>
+  </ul>
+</aside>
+
+</div>
 
 <footer>
   <p>Yicheng Yang &middot; CS / Economics / Statistics &middot; University of Illinois Urbana-Champaign<br>
